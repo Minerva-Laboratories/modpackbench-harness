@@ -1,0 +1,15 @@
+// The ranks of FTB Utilities on the benchmark's server. harness/server.py copies this file to local/ftbutilities/ranks.txt at every start.
+//
+// CHANGED FROM THE PACK (2026-12-25): the player may claim 1000 chunks and keep 1000 loaded. The pack ships no rank file, so a player on a
+// new server has the mod's defaults: 100 claimed and 50 loaded. Nothing else differs from the file that the mod itself writes.
+
+[player]
+default_player_rank: true
+power: 1
+ftbutilities.claims.max_chunks: 1000
+ftbutilities.chunkloader.max_chunks: 1000
+
+[admin]
+default_op_rank: true
+power: 100
+ftbutilities.chat.name_format: <&2{name}&r>

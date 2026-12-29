@@ -1,0 +1,4 @@
+{
+  "compact-claustrophobia": {"instance": "Compact Claustrophobia Replay", "heap_mb": 5120, "need_mb": 5000},
+  "divine-journey-2": {"instance": "Divine Journey 2 Replay", "heap_mb": 4096, "need_mb": 7000, "files": "server-dj2/pack-src"}
+}

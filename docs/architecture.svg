@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="784" viewBox="0 0 680 784" font-family="Noto Sans, Ubuntu, DejaVu Sans, sans-serif">
+<title>Architecture of the modpack benchmark harness</title>
+<defs>
+<marker id="end" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#5E5E5E" stroke-width="1.6"/></marker>
+</defs>
+<rect x="0" y="0" width="680" height="784" fill="#FFFFFF"/>
+<g fill="#EEEDFE" stroke="#534AB7"><rect x="40" y="140" width="380" height="140" rx="16"/></g>
+<g fill="#E1F5EE" stroke="#0F6E56"><rect x="40" y="424" width="380" height="140" rx="16"/></g>
+<rect x="40" y="604" width="600" height="140" rx="16" fill="none" stroke="#878787" stroke-dasharray="5 5"/>
+<g fill="#F7F7F7" stroke="#878787">
+<rect x="40" y="40" width="380" height="56" rx="8"/>
+<rect x="60" y="208" width="160" height="56" rx="8"/>
+<rect x="240" y="208" width="160" height="56" rx="8"/>
+<rect x="40" y="324" width="380" height="56" rx="8"/>
+<rect x="60" y="492" width="160" height="56" rx="8"/>
+<rect x="240" y="492" width="160" height="56" rx="8"/>
+<rect x="480" y="40" width="160" height="524" rx="8"/>
+<rect x="60" y="672" width="174" height="56" rx="8"/>
+<rect x="253" y="672" width="174" height="56" rx="8"/>
+<rect x="446" y="672" width="174" height="56" rx="8"/>
+</g>
+<g stroke="#5E5E5E" stroke-width="1.6" fill="none">
+<line x1="230" y1="101" x2="230" y2="135" marker-start="url(#end)" marker-end="url(#end)"/>
+<line x1="230" y1="285" x2="230" y2="319" marker-start="url(#end)" marker-end="url(#end)"/>
+<line x1="230" y1="385" x2="230" y2="419" marker-start="url(#end)" marker-end="url(#end)"/>
+<line x1="475" y1="68" x2="425" y2="68" marker-end="url(#end)"/>
+<line x1="475" y1="506" x2="425" y2="506" marker-start="url(#end)" marker-end="url(#end)"/>
+<line x1="230" y1="569" x2="230" y2="599" marker-end="url(#end)"/>
+<line x1="560" y1="569" x2="560" y2="599" marker-end="url(#end)"/>
+</g>
+<g font-size="18" font-weight="bold" fill="#222222" text-anchor="middle">
+<text x="230" y="64">Opus 5.6 on your subscription</text>
+<text x="140" y="232">Its programs</text>
+<text x="320" y="232">Game guide</text>
+<text x="230" y="348">Relay</text>
+<text x="140" y="516">Our mod</text>
+<text x="320" y="516">Quest book</text>
+<text x="560" y="72">Runner</text>
+<text x="147" y="696">Score</text>
+<text x="340" y="696">Transcript</text>
+<text x="533" y="696">Recording</text>
+</g>
+<g font-size="15" fill="#444444" text-anchor="middle">
+<text x="230" y="85">Text only, four tools</text>
+<text x="140" y="253">Python, own notes</text>
+<text x="320" y="253">Recipes, quests</text>
+<text x="230" y="369">Passes only player actions</text>
+<text x="140" y="537">Moves the player</text>
+<text x="320" y="537">Decides the score</text>
+<text x="560" y="104">Starts, resumes</text>
+<text x="560" y="130">Watches usage</text>
+<text x="560" y="156">Pauses at limits</text>
+<text x="560" y="486">Reads the score</text>
+<text x="560" y="512">Copies the world</text>
+<text x="560" y="538">Restarts server</text>
+<text x="147" y="717">Quests and tokens</text>
+<text x="340" y="717">Thoughts, code</text>
+<text x="533" y="717">3D page, videos</text>
+</g>
+<g font-size="18" font-weight="bold">
+<text x="60" y="169" fill="#3C3489">Sandbox</text>
+<text x="60" y="453" fill="#085041">Minecraft server</text>
+<text x="60" y="633" fill="#222222">Results of the run</text>
+</g>
+<g font-size="15">
+<text x="60" y="192" fill="#534AB7">No network, no personal files</text>
+<text x="60" y="476" fill="#0F6E56">Compact Claustrophobia, 226 quests</text>
+<text x="60" y="656" fill="#444444">Opus never sees them</text>
+</g>
+</svg>

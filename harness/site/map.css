@@ -1,0 +1,104 @@
+/* The map. Its colours are those of JourneyMap's standard theme, OceanMonument; the font of the controls comes from style.css. */
+.jm-mini, .jm { --jm-back: #0e1239cc; --jm-solid: #0e1239; --jm-frame: #212a87; --jm-off: #303dc1; --jm-over: #4452d8; --jm-on: #dfebec; --jm-soft: #a9b8dc; }
+
+/* The minimap. Its own code gives it its size; the page may move it away from the corner with --map-x and --map-y. */
+.jm-mini { position: absolute; z-index: 2; line-height: 0; pointer-events: none; }
+.jm-mini canvas { position: absolute; top: 0; }
+.jm-mini[data-corner=tr] { top: var(--map-y, 1cqh); right: var(--map-x, 1cqh); }
+.jm-mini[data-corner=tl] { top: var(--map-y, 1cqh); left: var(--map-x, 1cqh); }
+.jm-mini[data-corner=br] { bottom: var(--map-y, 1cqh); right: var(--map-x, 1cqh); }
+.jm-mini[data-corner=bl] { bottom: var(--map-y, 1cqh); left: var(--map-x, 1cqh); }
+.jm-mini[data-corner$=r] canvas { right: 0; }
+.jm-mini[data-corner$=l] canvas { left: 0; }
+.jm-open { position: absolute; padding: 0; background: none; border-radius: 0; pointer-events: auto; }
+.jm-open:hover { background: #ffffff14; }
+.jm-mini[data-round=yes] .jm-open { border-radius: 50%; }
+.jm-nearer { position: absolute; right: 16px; margin-top: 8px; display: grid; gap: 4px; opacity: 0; transition: opacity 0.15s; }
+.jm-nearer button { width: 26px; height: 26px; padding: 0; display: grid; place-items: center; background: var(--jm-off); color: var(--jm-on); border-radius: 4px; pointer-events: auto; }
+.jm-nearer button:hover { background: var(--jm-over); }
+.jm-nearer .jm-icon { width: 16px; height: 16px; }
+.jm-mini:hover .jm-nearer, .jm-mini:focus-within .jm-nearer { opacity: 1; }
+@media (hover: none) { .jm-nearer { display: none; } }
+.jm-icon { display: block; width: 26px; height: 26px; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+.jm-theirs { -webkit-mask-size: 184%; mask-size: 184%; }  /* the game's icons have a wide border */
+
+/* The full-screen map. */
+.jm { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #222; color: var(--jm-on); overflow: hidden; overscroll-behavior: none; font-size: 15px; }
+.jm::backdrop { background: #222; }
+.jm-world { position: absolute; inset: 0; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.jm-world:focus { outline: none; }
+.jm-world:focus-visible::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--jm-over); pointer-events: none; }
+.jm-world canvas { display: block; width: 100%; height: 100%; }
+.jm-world.jm-over { cursor: pointer; }
+.jm-world.jm-drags { cursor: grabbing; }
+.jm-head { position: absolute; inset: 0 0 auto; padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 0 max(10px, env(safe-area-inset-left)); display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 10px; pointer-events: none; }
+.jm-bar { display: flex; gap: 4px; padding: 4px; background: var(--jm-back); border-radius: 6px; pointer-events: auto; width: max-content; max-width: 100%; }
+.jm-right { justify-self: end; }
+.jm-button { display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 42px; height: 42px; padding: 0 8px; background: var(--jm-off); color: var(--jm-on); border-radius: 5px; font-size: 15px; line-height: 1; }
+.jm-button span { padding-right: 4px; }
+.jm-button:hover { background: var(--jm-over); }
+.jm-button[aria-pressed=true] { background: var(--jm-on); color: var(--jm-off); }
+.jm-button:disabled { background: #1a2266; color: #6673b8; cursor: default; }
+/* What can be on or off is an outline until it is on, as in the game. */
+.jm-toggle:not([aria-pressed=true]) { background: transparent; box-shadow: inset 0 0 0 2px var(--jm-off); color: var(--jm-soft); }
+.jm-toggle:not([aria-pressed=true]):hover { background: #303dc155; }
+.jm :focus-visible, .jm-mini :focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+.jm .jm-world:focus-visible { outline: none; }
+.jm-select { background: var(--jm-off); color: var(--jm-on); border-radius: 5px; height: 42px; padding: 0 10px; max-width: 220px; min-width: 0; font-size: 15px; }
+.jm-select option { background: var(--jm-solid); }
+.jm-side { position: absolute; flex-direction: column; top: 50%; transform: translateY(-50%); }
+.jm-moves { left: max(10px, env(safe-area-inset-left)); }
+.jm-toggles { right: max(10px, env(safe-area-inset-right)); transition: right 0.15s; }
+.jm-depth { position: absolute; top: calc(max(10px, env(safe-area-inset-top)) + 58px); left: 50%; transform: translateX(-50%); align-items: center; gap: 10px; padding: 5px 5px 5px 14px; }
+.jm-depth output { min-width: 6.6em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.jm-depth input { width: 210px; --amber: var(--jm-on); --line: var(--jm-off); --text: #fff; }
+.jm-word { height: 34px; padding: 0 12px; border-radius: 5px; background: transparent; box-shadow: inset 0 0 0 2px var(--jm-off); font-size: 15px; line-height: 1; white-space: nowrap; }
+.jm-word:hover { background: #303dc155; }
+.jm-word[aria-pressed=true] { background: var(--jm-on); color: var(--jm-off); box-shadow: none; }
+.jm-foot { position: absolute; inset: auto 0 0; padding: 0 10px max(10px, env(safe-area-inset-bottom)); display: grid; justify-items: center; gap: 6px; pointer-events: none; }
+.jm-status, .jm-legend, .jm-notice { background: var(--jm-back); border-radius: 5px; padding: 5px 12px; font-variant-numeric: tabular-nums; }
+.jm-status { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px; white-space: pre; }
+.jm-status span + span { color: var(--jm-soft); }
+.jm-legend { display: flex; align-items: center; gap: 8px; }
+.jm-legend i { width: 14px; height: 14px; background: #3fb4ff66; border: 2px solid #69c6ff; }
+.jm-legend .jm-loaded { background: #ffb03a66; border-color: #ffc15e; margin-left: 10px; }
+.jm-notice { position: absolute; left: 50%; top: calc(max(10px, env(safe-area-inset-top)) + 122px); transform: translateX(-50%); width: max-content; max-width: calc(100% - 20px); font-size: 17px; padding: 12px 20px; text-align: center; }
+.jm-list { position: absolute; top: calc(max(10px, env(safe-area-inset-top)) + 58px); bottom: max(10px, env(safe-area-inset-bottom)); right: max(10px, env(safe-area-inset-right)); width: 320px; display: flex; flex-direction: column; gap: 8px; padding: 10px; background: #0e1239e6; border-radius: 6px; }
+.jm-listed .jm-toggles { right: calc(max(10px, env(safe-area-inset-right)) + 330px); }
+.jm .jm-search { max-width: none; margin: 0; width: 100%; font: inherit; font-size: 16px; color: inherit; background: #0008; border: 2px solid var(--jm-frame); border-radius: 5px; padding: 6px 10px; }
+.jm .jm-search::placeholder { color: var(--jm-soft); opacity: 1; }
+.jm-rows { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--jm-off) transparent; display: grid; align-content: start; gap: 2px; overscroll-behavior: contain; }
+.jm-rows h3 { padding: 10px 8px 4px; }
+.jm-rows p { padding: 8px; color: var(--jm-soft); }
+.jm-rows button { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 0 10px; align-items: center; text-align: left; background: none; padding: 7px 8px; border-radius: 5px; line-height: 1.3; }
+.jm-rows button:hover { background: #303dc166; }
+.jm-rows button[aria-current=true] { background: var(--jm-off); }
+.jm-rows canvas { grid-area: 1 / 1 / span 3; align-self: start; margin-top: 2px; width: 20px; height: 20px; }
+.jm-rows b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jm-rows span { grid-area: 2 / 2 / auto / -1; color: var(--jm-soft); font-size: 14px; }
+.jm-rows em { grid-column: 2 / -1; font-style: normal; font-size: 14px; color: var(--jm-soft); }
+.jm-rows small { grid-area: 1 / 3; color: var(--jm-soft); font-size: 14px; white-space: nowrap; }
+
+.jm-listed :is(.jm-depth, .jm-notice) { left: calc(50% - 165px); }
+.jm-listed .jm-foot { right: 330px; }
+
+@media (max-width: 1099px) {
+  .jm-types .jm-button { flex-direction: column; gap: 3px; width: 66px; height: 52px; min-width: 0; padding: 0 2px; font-size: 14px; }
+  .jm-types span { padding: 0; }
+  .jm-types .jm-icon { width: 24px; height: 24px; }
+  .jm-depth { top: calc(max(10px, env(safe-area-inset-top)) + 68px); }
+}
+@media (max-width: 759px) {
+  .jm-head { grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+  .jm-types { grid-row: 2; grid-column: 1 / -1; justify-self: center; width: 100%; }
+  .jm-types .jm-button { flex: 1; }
+  .jm-depth, .jm-listed .jm-depth { left: 50%; top: calc(max(10px, env(safe-area-inset-top)) + 122px); width: calc(100% - 20px); padding-left: 10px; gap: 8px; }
+  .jm-depth input { flex: 1; width: 0; min-width: 0; }
+  .jm-depth output { min-width: 6em; }
+  .jm-notice, .jm-listed .jm-notice { left: 50%; top: calc(max(10px, env(safe-area-inset-top)) + 178px); }
+  .jm-side { top: auto; bottom: calc(max(var(--foot, 0px), 74px) + 12px); transform: none; }
+  .jm-list { top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 52dvh; border-radius: 12px 12px 0 0; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+  .jm-listed .jm-side, .jm-listed .jm-foot { display: none; }
+  .jm-status { font-size: 14px; }
+}
+@media (max-height: 520px) { .jm-side { top: auto; bottom: 10px; transform: none; } .jm-side .jm-button { height: 36px; } .jm-listed .jm-toggles, .jm-listed .jm-foot { display: none; } }

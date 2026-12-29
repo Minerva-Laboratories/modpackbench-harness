@@ -1,0 +1,3 @@
+- The score is the number of completed quests in the pack's quest book. The game itself decides when a quest is complete.
+- The main milestone is the escape: quest 92, "Punch a tree under an open sky".
+- After the escape, go on with the remaining quests.

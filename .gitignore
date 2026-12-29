@@ -1,0 +1,26 @@
+# Game files, worlds and recordings: private, large, and not ours to share
+lanes/
+/server-*
+downloads/
+sandbox/packages/
+results/
+logs/
+harness/viewer/pack.json
+packs/*/generated/
+
+# Build output
+mod/out/
+client/build/
+*.zip
+*.jar
+*.class
+__pycache__/
+
+# Secrets
+.env
+.env.*
+
+# Made from the texts and recipes of a modpack: do not publish them
+/docs/quests.md
+/docs/generated/
+/client/client.lock

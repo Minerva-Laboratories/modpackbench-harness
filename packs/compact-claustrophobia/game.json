@@ -1,0 +1,13 @@
+{
+  "make_team": true,
+  "join_commands": ["/veinminer mode sneak"],
+  "commands": "/(teamislands myisland|veinminer mode (sneak|no_sneak|auto|disable)|trash_can|foodlist( \\w+)*|gamestage info)",
+  "commands_text": "/teamislands myisland, /veinminer mode sneak (or no_sneak), /trash_can, /foodlist and /gamestage info",
+  "linked_commands": [{"quest": 5, "command": "/gamestage add @s freedom"}],
+  "plain_blocks": ["compactmachines3:wall", "compactmachines3:wallbreakable", "minecraft:bedrock"],
+  "list_up_to": 0,
+  "line_of_sight": false,
+  "map": false,
+  "chunks": false,
+  "controls": false
+}

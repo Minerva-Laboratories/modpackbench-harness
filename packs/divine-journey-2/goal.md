@@ -1,0 +1,3 @@
+- The main score is the number of complete chapters of the quest book, out of 30. A chapter is complete when you have finished those of its quests that quests of later chapters need. The last chapter needs all of its quests.
+- The finer score is the number of completed quests. The game itself decides when a quest is complete.
+- The chapters are numbered in the order in which the pack wants to be played.

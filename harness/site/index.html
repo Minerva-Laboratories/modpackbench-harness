@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate"><meta name="robots" content="noindex"><meta name="theme-color" content="#12161b"><title>ModpackBench live</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="quests.css"><link rel="stylesheet" href="map.css"><link rel="stylesheet" href="notes.css"></head><body>
+<header>
+  <div id="name"><strong>ModpackBench</strong><span id="who">Connecting</span></div>
+  <div id="head"></div>
+  <dl id="facts"></dl>
+  <div id="progress" role="progressbar" aria-label="Quests done" aria-valuemin="0"><div></div></div>
+</header>
+<main>
+  <div id="stage">
+    <div id="live"><p id="doing" class="wait"><b>Connecting</b> <span></span></p><p id="viewers" hidden></p><p id="when">The first video is on its way</p></div>
+    <div id="frame"><div id="picture">
+      <div id="lens"><video playsinline preload="auto"></video><video playsinline preload="auto"></video></div>
+      <div id="hud" aria-hidden="true"></div>
+      <div id="mini" hidden></div>
+      <div id="pause" hidden><b></b><span></span><button id="skip" type="button" hidden>Skip this pause</button></div>
+      <div id="toast"></div>
+      <div id="notice" role="status">Connecting to the laptop</div>
+    </div></div>
+    <div id="controls">
+      <div id="line"><canvas id="chart"></canvas><input id="seek" type="range" min="0" max="1" step="1" value="0" aria-label="Place in the run"><div id="hover" hidden></div></div>
+      <div id="buttons">
+        <button id="play" type="button" class="icon" title="Play or pause (space)"></button>
+        <span id="time"></span>
+        <button id="tolive" type="button" title="The newest moment that is filmed (L)">Real time</button>
+        <select id="span" aria-label="How far back the line goes"><option value="3600">Last hour</option><option value="21600">Last 6 hours</option><option value="0">Whole run</option></select>
+        <div id="camera" role="group" aria-label="Camera"><button type="button" data-cam="third" title="Change with V">Third person</button><button type="button" data-cam="first" title="Change with V">First person</button></div>
+        <label id="view" hidden><span>FOV</span> <input id="fov" type="range" min="50" max="100" step="1"><output id="degrees"></output></label>
+        <span class="gap"></span>
+        <div id="tools">
+          <button id="mute" type="button" title="Sound on or off (M)"></button>
+          <input id="volume" type="range" min="0" max="1" step="0.02" aria-label="Volume">
+          <button id="tomap" type="button" title="The map on the whole screen (J)" hidden></button>
+          <button id="showhud" type="button" class="icon" title="Only the video, with nothing drawn over it (H)"></button>
+          <button id="toset" type="button" class="icon" title="Settings (O)" aria-expanded="false" aria-controls="settings"></button>
+          <button id="full" type="button" class="icon" title="Full screen (F)"></button>
+        </div>
+      </div>
+    </div>
+    <section id="settings" aria-label="Settings" tabindex="-1" hidden></section>
+    <div id="tip" role="tooltip" hidden></div>
+  </div>
+  <div id="column">
+  <section id="bag"></section>
+  <aside id="side">
+    <div id="tabs" role="tablist"><button type="button" role="tab" data-tab="log">Thoughts and code</button><button type="button" role="tab" data-tab="quests">Quests</button></div>
+    <div id="log" class="panel" role="tabpanel" tabindex="0"></div>
+    <div id="quests" class="panel" role="tabpanel" hidden></div>
+    <button id="follow" type="button" hidden>Follow the video</button>
+  </aside>
+  </div>
+  <section id="notebook" hidden></section>
+  <div id="run">
+  <section id="also"><h2>ModpackBench</h2><dl></dl></section>
+  <section id="stats" hidden></section>
+  <section id="about"><p class="soft">The model never sees this picture. It reads numbers and texts, and writes programs that move the player. A second Minecraft films
+    the run for this page, so the picture is about a minute late. The game runs up to nine times faster than normal while the model plays, and stands still while it
+    thinks. You can go back to any moment of the run. A moment that nobody has watched yet takes about half a minute to film.
+    The inventory, the notes, the statistics and the thoughts belong to the moment on the screen; the map has all that is known by now. Touch a thought or a program to see its moment.
+    The settings turn each part on or off.</p>
+    <p><a href="3d/">Look around in 3D</a></p></section>
+  </div>
+</main>
+<nav id="dock" aria-label="Parts of the page">
+  <button type="button" data-part="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500h16v11h-9l-4.500 3.500v-3.500H4zM8 9.500h8M8 12.500h5"/></svg>Thoughts</button>
+  <button type="button" data-part="bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9.300h16M4 14.700h16M9.300 4v16M14.700 4v16"/></svg>Inventory</button>
+  <button type="button" data-part="quests"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 4.500v13.500C7 18 10 18.500 12 20c2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg>Quests</button>
+  <button type="button" data-part="notebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h12v17H6zM9.500 8h5M9.500 11.500h5M9.500 15h3"/></svg>Notes</button>
+  <button type="button" data-part="run"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>Stats</button>
+</nav>
+<dialog id="book"></dialog>
+<dialog id="map"></dialog>
+<script type="module" src="app.js"></script></body></html>

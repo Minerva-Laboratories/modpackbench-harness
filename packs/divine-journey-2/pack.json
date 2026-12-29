@@ -1,0 +1,28 @@
+{
+  "title": "Divine Journey 2, version 2.23.4",
+  "server": "server-dj2/server",
+  "forge": "forge-1.12.2-14.23.5.2860.jar",
+  "heap": "6G",
+  "port": 26600,
+  "context": 1000000,
+  "effort": "high",
+  "sdk": ["open_world", "controls", "chunks", "waypoints", "performance", "tooltips", "screens", "ore_excavation", "window_buttons", "storage_network", "integrated_dynamics", "galacticraft"],
+  "packages": ["numpy"],
+  "client": true,
+  "copies": ["config", "scripts", "groovy", "structures", "world-base"],
+  "base_world": "world-base",
+  "files": {"local/ftbutilities/ranks.txt": "ranks.txt"},
+  "config_edits": [
+    {"file": "config/ftbbackups.cfg", "old": "B:enabled=true", "new": "B:enabled=false"}
+  ],
+  "quest_book": "config/betterquesting/DefaultQuests.json",
+  "quests": "packs/divine-journey-2/generated/quests.md",
+  "lang": "server-dj2/pack-src/overrides/resources",
+  "chapters": "packs/divine-journey-2/generated/chapters.json",
+  "quests_note": "",
+  "not_counted": ["75", "239", "477"],
+  "checkboxes": ["441", "471", "472", "473", "474", "475", "817", "1597", "1707", "1708"],
+  "milestone": null,
+  "recipes": "packs/divine-journey-2/generated",
+  "viewer_blocks": "packs/divine-journey-2/generated/blocks.json"
+}

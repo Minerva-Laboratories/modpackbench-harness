@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Test of the map</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="map.css">
+<style>
+  @font-face { font-family: "Minecraft Game"; src: url(mc-font); }
+  body { padding: 20px; } #picture { max-width: 1120px; background: linear-gradient(#8fb6e8, #c5d9ef 52%, #6f9a4c 52%, #48702f); }
+  @media (max-width: 759px) { body { padding: 0; } }
+</style></head><body>
+<div id="picture"><div id="mini"></div></div>
+<p><button id="before" type="button">Something with the focus</button></p>
+<dialog id="full"></dialog>
+<script>
+// What each picture costs, of the page and of the full-screen map.
+window.busy = [];
+const later = requestAnimationFrame.bind(window);
+window.requestAnimationFrame = f => later(t => { const a = performance.now(); f(t); busy.push([f.name, performance.now() - a]); if (busy.length > 5000) busy.shift(); });
+</script>
+<script type="module">
+import {createMap, MAP_DEFAULTS, placeAt, clocks} from "./map.js";
+// A player who walks a round of two minutes. ?scene= chooses where, ?t= the second at which it begins, ?set= settings as JSON.
+const ask = new URLSearchParams(location.search), scene = ask.get("scene") || "walk", began = performance.now() / 1000 - Number(ask.get("t") || 0);
+const track = Array.from({length: 2400}, (_, i) => { const t = i / 10, a = t / 120 * 2 * Math.PI; return [t, 30 + 90 * Math.sin(a), scene === "cave" ? 38 + 3 * Math.sin(t) : 66, 40 - 80 * Math.cos(a) + 12 * Math.sin(5 * a), ((-a * 180 / Math.PI - 90) % 360)]; });
+const settings = {map: {...MAP_DEFAULTS, ...JSON.parse(ask.get("set") || "{}")}}, changes = [];
+let still = scene === "stand" ? 5 : null, extra = {};
+const moment = () => {
+  const t = still ?? (performance.now() / 1000 - began) % 239;
+  return {t, clip: 1, dimension: scene === "nether" ? -1 : 0, dimensionName: scene === "nether" ? "Nether" : "Overworld", ...placeAt(track, t), ...(scene === "nether" ? {y: 50} : {}),
+          time: scene === "night" ? 17000 + t * 20 : 8500 + t * 20, day: 12, biome: "Extreme Hills", ...extra};
+};
+const map = createMap({mini: document.getElementById("mini"), full: document.getElementById("full"), moment, settings, onChange: (key, value) => changes.push([key, value]), fetchJson: async path => (await fetch(path)).json()});
+(function frame() { requestAnimationFrame(frame); map.draw(); })();
+document.getElementById("before").onclick = () => map.open();
+Object.assign(window, {map, settings, changes, moment, placeAt, clocks, put: more => { extra = more; }, stop: t => { still = t; }});
+</script></body></html>

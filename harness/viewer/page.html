@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Gameplay</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main>
+  <section id="stage">
+    <canvas id="view" tabindex="0" aria-label="The game in 3D. Drag to turn the camera."></canvas>
+    <div id="top"><strong id="where"></strong><span id="doing"></span></div>
+    <div id="toast" role="status"></div>
+    <div id="touched"></div>
+    <div id="hud"><span id="body"></span><div id="bar"></div></div>
+    <div id="notice">Loading</div>
+  </section>
+  <section id="controls">
+    <div id="line"><canvas id="marks"></canvas><input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Time"></div>
+    <div id="buttons">
+      <button id="play">Play</button>
+      <button id="previous" >Previous quest</button>
+      <button id="next">Next quest</button>
+      <output id="clock"></output>
+      <label><span>Speed</span> <select id="speed" aria-label="Speed"></select></label>
+      <label><span>Camera</span> <select id="camera" aria-label="Camera"><option value="follow">Follow</option><option value="free">Free</option><option value="eyes">Player's eyes</option></select></label>
+      <label><input id="skip" type="checkbox"> Skip long waits</label>
+    </div>
+  </section>
+  <aside>
+    <nav><button data-tab="log" class="on">Actions</button><button data-tab="quests">Quests</button><button data-tab="items">Inventory</button><button data-tab="help">About</button></nav>
+    <div id="log" class="tab"></div>
+    <div id="quests" class="tab" hidden></div>
+    <div id="items" class="tab" hidden></div>
+    <div id="help" class="tab" hidden>
+      <p><strong>Private. Do not publish this page.</strong> It contains textures of the mods, which belong to their authors, and unedited texts of the model.</p>
+      <p>The blocks are drawn from the recording, without Minecraft. Colours of the normal game are made by hand, and machines with a complicated model appear as plain boxes. Everything is lit evenly, and walls between the camera and the room are left out.</p>
+      <p>Time is game time. The pauses in which the model thinks do not exist in it.</p>
+      <p>Drag to turn the camera, and use the wheel or two fingers to come closer. The free camera moves with W A S D, Q and E, or with two fingers. Tap a block to see its name. Space starts and stops, the arrow keys jump five seconds.</p>
+      <p id="made"></p>
+    </div>
+  </aside>
+</main>
+<!--DATA-->
+<script>/*SCRIPT*/</script>
+</body>
+</html>

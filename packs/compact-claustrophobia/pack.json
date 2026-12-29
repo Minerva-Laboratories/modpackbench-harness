@@ -1,0 +1,28 @@
+{
+  "title": "Compact Claustrophobia 1.3.5.2",
+  "server": "server-cc/Server 1.3.5.2",
+  "forge": "forge-1.12.2-14.23.5.2847-universal.jar",
+  "heap": "2G",
+  "port": 25600,
+  "context": 200000,
+  "effort": null,
+  "sdk": ["the_one_probe", "veinminer", "elevator", "opencomputers", "refined_storage", "integrated_dynamics", "galacticraft", "nuclearcraft"],
+  "packages": [],
+  "client": false,
+  "copies": ["config", "scripts", "local", "world-base"],
+  "base_world": "world-base",
+  "files": {},
+  "config_edits": [
+    {"file": "config/worldprimer.cfg", "old": "B:enableDebugLogging=true", "new": "B:enableDebugLogging=false"}
+  ],
+  "quest_book": "config/betterquesting/DefaultQuests.json",
+  "quests": "docs/quests.md",
+  "lang": null,
+  "chapters": null,
+  "quests_note": "The two at the end are\nin no chapter of the book, but the game completes them like the others.",
+  "not_counted": ["160", "172"],
+  "checkboxes": ["136", "142", "149", "159", "170", "171", "173", "174", "178", "180", "184", "204", "222", "224"],
+  "milestone": "92",
+  "recipes": "docs/generated",
+  "viewer_blocks": "harness/viewer/pack.json"
+}

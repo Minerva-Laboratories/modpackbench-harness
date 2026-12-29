@@ -1,0 +1,80 @@
+/* The notes of the model (notes.js). Red and green are those of its programs in Thoughts and code. */
+.notes, .notes-toast { --new: #a3d18b; --gone: #f08f86; }
+.notes { background: var(--panel); border-radius: 12px; padding: 14px 16px 16px; display: grid; gap: 10px; align-content: start; min-width: 0; container-type: inline-size; }
+.notes .top { align-items: center; flex-wrap: wrap; gap: 8px 16px; }
+.notes .book { display: grid; gap: 12px; min-width: 0; }
+
+/* When: the newest first. */
+.notes .times { margin: 0; padding: 0; list-style: none; }
+.notes .all { max-height: 194px; overflow-y: auto; position: relative; scrollbar-width: thin; margin-inline: -16px; border-block: 1px solid var(--line); overscroll-behavior: contain; }
+.notes .times li { display: flex; align-items: stretch; }
+.notes .times li + li { border-top: 1px solid #ffffff0d; }
+.notes .times button { background: none; border-radius: 0; min-height: 42px; text-align: left; }
+.notes .times .time { flex: none; min-width: 5.7em; padding: 8px 8px 8px 16px; color: var(--amber); font-variant-numeric: tabular-nums; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--amber) 45%, transparent); text-underline-offset: 4px; }
+.notes .times .time:hover { text-decoration-color: currentColor; }
+.notes .times .what { flex: 1; min-width: 0; padding: 8px 14px 8px 8px; color: var(--soft); }
+.notes .times .what:hover { color: var(--text); }
+.notes .times .now { background: var(--raised); }
+.notes .times .now .what { color: var(--text); font-weight: 500; }
+.notes .times button:focus-visible { outline-offset: -2px; }
+.notes .older { width: 100%; border-radius: 0; background: none; color: var(--soft); }
+
+/* What: a sign and a colour for each line, and stronger where the words are others. */
+.notes .about { outline: none; }
+.notes .about b { font-weight: 600; }
+.notes .about .unsure { color: var(--amber); }
+.notes .one { min-width: 0; display: grid; gap: 10px; align-content: start; }
+.notes .paper { font-variant-ligatures: none; background: var(--ground); border-radius: 9px; padding: 9px 0; font-size: 15px; line-height: 1.5; overflow: auto; max-height: 460px; scrollbar-width: thin; outline-offset: -2px; }
+.notes .line { display: grid; grid-template-columns: 1.5em minmax(0, 1fr); padding: 2px 12px 2px 7px; position: relative; }
+.notes .line i { font-style: normal; font-weight: 700; text-align: center; user-select: none; }
+.notes .line.new { background: color-mix(in srgb, var(--new) 15%, transparent); }
+.notes .line.gone { background: color-mix(in srgb, var(--gone) 14%, transparent); }
+.notes .line.new i { color: var(--new); } .notes .line.gone i { color: var(--gone); }
+.notes .line.same { color: #c3ccd5; }
+.notes .whole .line { grid-template-columns: 0.5em minmax(0, 1fr); }
+.notes .line.empty { height: 0.7em; padding: 0; }
+.notes .text, .notes .title { grid-column: 2; min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; padding-left: calc(var(--deep, 0) * 1em); }
+.notes .title { font-weight: 600; font-size: 17px; color: var(--text); }
+.notes .point { padding-left: calc(var(--deep, 0) * 1em + 1em); position: relative; }
+.notes .point::before { content: ""; position: absolute; left: calc(var(--deep, 0) * 1em + 0.2em); top: 0.62em; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: 0.7; }
+.notes .text code { font: 14px/1.4 var(--code); }
+.notes .text b { font-weight: 600; }
+.notes .line mark { color: #fff; font-weight: 600; border-radius: 3px; padding-block: 1px; }
+.notes .new mark { background: color-mix(in srgb, var(--new) 40%, transparent); }
+.notes .gone mark { background: color-mix(in srgb, var(--gone) 42%, transparent); }
+.notes .paper details { margin-block: 5px; }
+.notes .paper summary { cursor: pointer; padding: 7px 12px 7px 14px; color: var(--soft); background: color-mix(in srgb, var(--raised) 55%, transparent); list-style: none; display: flex; align-items: center; gap: 10px; }
+.notes .paper summary::-webkit-details-marker { display: none; }
+.notes .paper summary::before { content: ""; border: 5px solid transparent; border-left: 7px solid currentColor; border-right: 0; transition: transform 0.15s; }
+.notes .paper details[open] summary::before { transform: rotate(90deg); }
+.notes .paper summary:hover { color: var(--text); background: var(--raised); }
+.notes .paper summary:focus-visible { outline-offset: -2px; }
+.notes .heard { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@container (min-width: 700px) {
+  .notes .book { grid-template-columns: 300px minmax(0, 1fr); gap: 16px; }
+  .notes .all { max-height: 520px; margin-right: 0; border-bottom: 0; }
+}
+@media (max-width: 759px) and (orientation: portrait) {
+  /* The times lie side by side, so that they and the notes do not scroll in the same direction. */
+  .notes { border-radius: 0; padding-top: 10px; }
+  .notes > .soft { display: none; }
+  .notes .all { max-height: none; overflow: auto hidden; display: flex; scrollbar-width: none; border-top: 0; }
+  .notes .times { display: flex; }
+  .notes .times li { flex-direction: column; width: 172px; }
+  .notes .times li + li { border-top: 0; border-left: 1px solid #ffffff0d; }
+  .notes .times .time { min-height: 0; padding: 7px 12px 0; }
+  .notes .times .what { min-height: 0; padding: 1px 12px 9px; font-size: 15px; line-height: 1.35; }
+  .notes .older { width: 130px; flex: none; }
+  .notes .paper { margin-inline: -16px; border-radius: 0; max-height: none; overflow: visible; }
+  .notes .choice { flex: 1; } .notes .choice button { flex: 1; white-space: nowrap; }
+}
+
+/* The message over the picture. */
+.notes-toast { position: absolute; left: 12px; top: 12px; z-index: 4; max-width: min(400px, calc(100% - 24px)); }
+.notes-toast.other { left: auto; top: auto; right: 12px; bottom: 12px; }
+.notes-toast button { display: block; text-align: left; padding: 10px 15px; background: #0c0f13e6; border-radius: 8px; animation: note 0.3s ease-out; }
+.notes-toast button:hover { background: var(--raised); }
+.notes-toast b { font-weight: 600; }
+@keyframes note { from { opacity: 0; transform: translateY(-8px); } }
+@media (max-width: 759px) { .notes-toast { left: 6px; top: 6px; max-width: 62%; } .notes-toast button { font-size: 14px; line-height: 1.35; padding: 7px 10px; } .notes-toast.other { right: 6px; bottom: 6px; } }

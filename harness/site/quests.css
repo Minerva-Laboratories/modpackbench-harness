@@ -1,0 +1,135 @@
+/* The quest book. The colours and the font come from style.css. */
+.qb { --locked: #56626f; --fill: #1d242c; position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+  background: var(--panel); color: var(--text); overflow: hidden; overscroll-behavior: none; }
+.qb[open] { display: flex; flex-direction: column; }
+.qb::backdrop { background: var(--ground); }
+.qb h2, .qb h3, .qb h4, .qb p { margin: 0; overflow-wrap: anywhere; }
+.qb section { padding-inline: 0; }
+.qb h4 { font-size: 16px; font-weight: 500; }
+.qb-soft { color: var(--soft); font-size: 14px; line-height: 1.4; }
+.qb-is-done { color: var(--teal); } .qb-is-open { color: var(--amber); } .qb-is-locked { color: var(--soft); }
+
+.qb-head { display: flex; align-items: center; gap: 10px 18px; padding: max(10px, env(safe-area-inset-top)) 16px 10px; border-bottom: 1px solid var(--line); }
+.qb-count { color: var(--soft); font-variant-numeric: tabular-nums; margin-right: auto; }
+.qb-find { position: relative; width: min(360px, 30vw); }
+.qb-search { width: 100%; font: inherit; color: inherit; background: var(--ground); border: 1px solid var(--line); border-radius: 7px; padding: 6px 12px; }
+.qb-search::placeholder { color: var(--soft); opacity: 1; }
+.qb-hits { position: absolute; z-index: 6; top: calc(100% + 6px); right: 0; width: max(100%, 340px); max-height: min(560px, 70dvh); overflow-y: auto; padding: 8px;
+  background: var(--ground); border: 1px solid var(--line); border-radius: 9px; box-shadow: 0 10px 32px #0009; scrollbar-width: thin; }
+.qb-hits > p { padding: 3px 8px 7px; }
+.qb-path[aria-pressed=true] { background: var(--text); color: var(--ground); }
+
+.qb-body { position: relative; flex: 1; min-height: 0; display: flex; }
+.qb-chapters { flex: none; width: 270px; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid var(--line); scrollbar-width: thin; }
+.qb-chapters button { flex: none; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 12px; align-items: center; text-align: left; background: none; padding: 9px 10px; }
+.qb-chapters button:hover { background: var(--fill); }
+.qb-chapters button[aria-current] { background: var(--raised); }
+.qb-chapters .qb-icon { grid-row: span 2; width: 34px; height: 34px; }
+.qb-chapters .qb-name { line-height: 1.3; }
+.qb-part { grid-column: 1 / -1; height: 3px; margin-top: 8px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.qb-part i { display: block; height: 100%; background: var(--teal); }
+.qb-full .qb-soft { color: var(--teal); }
+
+.qb-middle { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.qb-title { padding: 10px 18px 11px; border-bottom: 1px solid var(--line); }
+.qb-title h3 { font-size: 19px; line-height: 1.3; }
+.qb-about { color: var(--soft); font-size: 15px; line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.qb-area { position: relative; flex: 1; min-height: 0; }
+.qb-map { position: absolute; inset: 0; overflow: hidden; background: var(--ground); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.qb-map:focus { outline: none; }
+.qb-map.qb-dragging, .qb-dragging button { cursor: grabbing; }
+.qb-world { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+.qb-glide .qb-world { transition: transform 0.22s ease-out; }
+.qb-world svg { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
+.qb-line { fill: none; stroke-width: 1.5; stroke-linejoin: round; }
+.qb-line-locked { stroke: #44505c; } .qb-line-open { stroke: var(--amber); } .qb-line-done { stroke: #3f8d80; }
+.qb-line-near { stroke: var(--text); stroke-width: 1.8; }
+.qb-line-way { stroke: #edf0f3; stroke-width: 5; stroke-opacity: 0.22; }
+
+/* The frame of a quest: square, and with cut corners for a main quest. Its colour is the state. */
+.qb-frame { --edge: var(--locked); --thick: 2px; position: relative; display: block; flex: none; width: 40px; height: 40px; padding: 0; border-radius: 0; background: none; }
+.qb-frame::before, .qb-frame::after { content: ""; position: absolute; inset: 0; background: var(--edge); border-radius: 3px; }
+.qb-frame::after { inset: var(--thick); background: var(--fill); border-radius: 1.5px; }
+.qb-frame.qb-open { --edge: var(--amber); --fill: #33291d; }
+.qb-frame.qb-done { --edge: var(--teal); --fill: #1c3532; }
+.qb-frame.qb-main { --cut: 22%; --thick: 3px; }
+.qb-frame.qb-main::before, .qb-frame.qb-main::after { border-radius: 0; clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)),
+  calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)); }
+.qb-frame > .qb-icon { position: absolute; z-index: 1; inset: 17%; width: auto; height: auto; }
+.qb-frame.qb-locked > .qb-icon { opacity: 0.5; filter: grayscale(0.6); }
+.qb-world .qb-frame { position: absolute; }
+.qb-world .qb-frame:hover { background: none; filter: brightness(1.25); }
+.qb-world .qb-frame:focus-visible { outline: 1.5px solid var(--text); outline-offset: 1.5px; }
+.qb-world .qb-chosen { outline: 1.5px solid var(--text); outline-offset: 1.5px; }
+.qb-world .qb-on-way { box-shadow: 0 0 0 2.5px #edf0f355; border-radius: 4px; }
+
+.qb-icon { display: block; flex: none; position: relative; width: 32px; height: 32px; }
+.qb-icon img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+.qb-none::before { content: ""; position: absolute; inset: 14%; background: linear-gradient(135deg, #5b6875 50%, #465260 50%); border-radius: 12%; }
+
+.qb-tip { position: absolute; z-index: 3; width: max-content; max-width: min(300px, 90%); padding: 8px 12px; background: #0c0f13; border: 1px solid var(--line); border-radius: 7px;
+  pointer-events: none; font-size: 14px; line-height: 1.4; color: var(--soft); box-shadow: 0 6px 24px #0008; }
+.qb-tip b { display: block; color: var(--text); font-size: 15px; font-weight: 600; }
+.qb-legend, .qb-zoom { position: absolute; bottom: 12px; display: flex; }
+.qb-legend { left: 14px; gap: 4px 16px; flex-wrap: wrap; color: var(--soft); font-size: 14px; pointer-events: none; background: #12161bd9; padding: 5px 8px; border-radius: 7px; }
+.qb-legend span { display: flex; align-items: center; gap: 7px; }
+.qb-legend .qb-frame { width: 17px; height: 17px; }
+.qb-legend .qb-main { --thick: 2px; }
+.qb-zoom { right: 14px; gap: 6px; }
+.qb-zoom button { min-width: 40px; height: 40px; padding: 0 12px; font-size: 17px; border: 1px solid var(--line); }
+
+.qb-sheet { flex: none; width: 420px; overflow-y: auto; overscroll-behavior: contain; padding: 18px; border-left: 1px solid var(--line); scrollbar-width: thin; }
+.qb .qb-sheet > * + * { margin-top: 20px; }
+.qb-sheet section { display: grid; gap: 9px; }
+.qb-sheet h3 { font-size: 17px; }
+.qb-top { display: flex; align-items: flex-start; gap: 14px; }
+.qb-top > .qb-frame { width: 56px; height: 56px; }
+.qb-top > div { flex: 1; min-width: 0; }
+.qb-top h2 { font-size: 21px; line-height: 1.25; outline: none; }
+.qb-shut { width: 38px; height: 38px; padding: 0; font-size: 22px; line-height: 1; }
+.qb-desc { white-space: pre-wrap; }
+.qb-bold { font-weight: 700; } .qb-strike { text-decoration: line-through; } .qb-under { text-decoration: underline; } .qb-strike.qb-under { text-decoration: underline line-through; }
+.qb-italic { font-style: italic; } .qb-secret { filter: blur(3px); }
+.qb .qb-lack { background: var(--ground); border-radius: 9px; padding: 13px 14px 10px; }
+.qb-task { display: grid; gap: 8px; }
+.qb-task + .qb-task { border-top: 1px solid var(--line); padding-top: 11px; }
+.qb-item { display: flex; align-items: center; gap: 12px; }
+.qb-item > span:last-child, .qb-link > span:last-child { min-width: 0; display: grid; line-height: 1.35; overflow-wrap: anywhere; }
+.qb-slot { position: relative; flex: none; width: 46px; height: 46px; display: grid; place-items: center; background: var(--raised); border: 1px solid var(--line); border-radius: 5px; }
+.qb-slot b { position: absolute; right: 3px; bottom: 0; font-size: 14px; line-height: 1.25; text-shadow: 1px 1px 0 #000, 0 0 3px #000, 0 0 3px #000; }
+.qb-link { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: none; padding: 5px 8px; }
+.qb-sheet .qb-link { width: calc(100% + 16px); margin-inline: -8px; }
+.qb-link:hover { background: var(--raised); }
+.qb-link .qb-frame { width: 38px; height: 38px; }
+.qb summary { cursor: pointer; color: var(--soft); font-size: 14px; }
+.qb-sheet pre { margin: 6px 0 0; padding: 9px 11px; background: var(--ground); border-radius: 7px; max-height: 14em; overflow: auto; }
+
+.qb-notice { position: absolute; inset: 0; z-index: 4; display: grid; place-content: center; justify-items: center; gap: 14px; background: var(--panel); font-size: 18px; }
+
+@media (max-width: 1099px) {
+  .qb-chapters { width: 220px; }
+  .qb-sheet { width: 360px; }
+}
+@media (max-width: 899px) {
+  .qb-head { flex-wrap: wrap; padding-inline: 12px; gap: 10px 12px; }
+  .qb-find { order: 3; width: auto; flex: 1 1 150px; }
+  .qb-hits { position: fixed; left: 12px; right: 12px; top: auto; width: auto; margin-top: 6px; max-height: 50dvh; }
+  .qb-path { order: 4; }
+  .qb-body { flex-direction: column; }
+  .qb-chapters { width: auto; flex-direction: row; overflow: auto hidden; padding: 8px 12px; border: 0; border-bottom: 1px solid var(--line); scrollbar-width: none; }
+  .qb-chapters button { max-width: 270px; padding: 7px 10px; }
+  .qb-chapters .qb-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .qb-part { margin-top: 6px; }
+  .qb-middle { min-height: 0; }
+  .qb-title { padding: 8px 12px 9px; }
+  .qb-title h3 { display: none; }  /* the strip above has the name */
+  .qb-about { font-size: 14px; }
+  .qb-legend { left: 8px; bottom: 8px; gap: 2px 11px; max-width: calc(100% - 172px); }
+  .qb-zoom { right: 8px; bottom: 8px; }
+  .qb-zoom button { height: 44px; min-width: 44px; background: var(--raised); }
+  .qb-sheet { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; width: auto; height: 62%; border: 0; border-top: 1px solid var(--line); border-radius: 14px 14px 0 0;
+    background: var(--panel); box-shadow: 0 -10px 32px #0008; padding: 16px 16px max(20px, env(safe-area-inset-bottom)); }
+  .qb-shut { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .qb-glide .qb-world { transition: none; } }
+.qb-watch { justify-self: start; align-self: flex-start; }

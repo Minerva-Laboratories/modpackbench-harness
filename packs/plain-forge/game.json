@@ -1,0 +1,13 @@
+{
+  "make_team": false,
+  "join_commands": [],
+  "commands": "/(help|list)",
+  "commands_text": "/help and /list",
+  "linked_commands": [],
+  "plain_blocks": ["minecraft:stone", "minecraft:dirt", "minecraft:grass", "minecraft:sand", "minecraft:gravel", "minecraft:bedrock"],
+  "list_up_to": 8,
+  "line_of_sight": true,
+  "map": true,
+  "chunks": false,
+  "controls": true
+}
